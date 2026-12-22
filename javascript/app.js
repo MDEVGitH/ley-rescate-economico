@@ -1,6 +1,7 @@
 /* =========================================================
    Leyes Transparentes · Calculadora Ley de Rescate Económico
-   Fuente: Proyecto de Ley 477 de 2026 Cámara
+   Fuente: texto conciliado y aprobado por el Congreso el 21-dic-2026
+   (PL 477 de 2026 Cámara – 328 de 2026 Senado)
    Cálculo mensual de retención en la fuente (procedimiento 1)
    ========================================================= */
 (() => {
@@ -10,31 +11,31 @@
 
   /* ---------- Reglas ---------- */
 
-  // Tabla art. 21 del proyecto (cotización salud del empleado, según SMLMV)
+  // Art. 25 de la ley aprobada (modifica el art. 204 de la Ley 100 de 1993):
+  // cotización a salud a cargo del empleado según SMLMV, desde el 1-ene-2027
   const SALUD_LEY = [
     { hasta: 1,  tasa: 0.04,  etiqueta: '1',     texto: 'hasta 1 SMLMV' },
-    { hasta: 2,  tasa: 0.04,  etiqueta: '1–2',   texto: 'más de 1 y hasta 2 SMLMV' },
-    { hasta: 4,  tasa: 0.055, etiqueta: '2–4',   texto: 'más de 2 y hasta 4 SMLMV' },
-    { hasta: 5,  tasa: 0.06,  etiqueta: '4–5',   texto: 'más de 4 y hasta 5 SMLMV' },
-    { hasta: 10, tasa: 0.065, etiqueta: '5–10',  texto: 'más de 5 y hasta 10 SMLMV' },
-    { hasta: 15, tasa: 0.07,  etiqueta: '10–15', texto: 'más de 10 y hasta 15 SMLMV' },
-    { hasta: 20, tasa: 0.075, etiqueta: '15–20', texto: 'más de 15 y hasta 20 SMLMV' },
-    { hasta: Infinity, tasa: 0.08, etiqueta: '20–25', texto: 'más de 20 SMLMV (tope de cotización 25)' },
+    { hasta: 3,  tasa: 0.04,  etiqueta: '1–3',   texto: 'más de 1 y hasta 3 SMLMV' },
+    { hasta: 4,  tasa: 0.045, etiqueta: '3–4',   texto: 'más de 3 y hasta 4 SMLMV' },
+    { hasta: 10, tasa: 0.055, etiqueta: '4–10',  texto: 'más de 4 y hasta 10 SMLMV' },
+    { hasta: 20, tasa: 0.06,  etiqueta: '10–20', texto: 'más de 10 y hasta 20 SMLMV' },
+    { hasta: Infinity, tasa: 0.065, etiqueta: '20–25', texto: 'más de 20 y hasta 25 SMLMV (tope de cotización)' },
   ];
   const SALUD_HOY = 0.04;
 
   const REGIMEN = {
     hoy: {
-      tope25Anual: 790, topeGlobalAnual: 1340, uvtDependiente72: true,
+      tope25Anual: 790, topeGlobalAnual: 1340, uvtDependienteAnual: 72,
       // Art. 383 ET vigente (UVT mensuales)
       tabla: [[95, 0, 0], [150, 0.19, 0], [360, 0.28, 10], [640, 0.33, 69], [945, 0.35, 162], [2300, 0.37, 268], [Infinity, 0.39, 770]],
       desde: [0, 95, 150, 360, 640, 945, 2300],
     },
     ley: {
-      tope25Anual: 630, topeGlobalAnual: 1180, uvtDependiente72: false,
-      // Art. 50 del proyecto (nuevo art. 383 ET)
-      tabla: [[65, 0, 0], [95, 0.09, 0], [150, 0.19, 3], [360, 0.28, 13], [640, 0.33, 72], [Infinity, 0.39, 164]],
-      desde: [0, 65, 95, 150, 360, 640],
+      // Arts. 47 (25% exenta), 51 (tope global) y 52 (40 UVT por dependiente) de la ley aprobada
+      tope25Anual: 630, topeGlobalAnual: 1180, uvtDependienteAnual: 40,
+      // Art. 53 de la ley aprobada (nuevo art. 383 ET)
+      tabla: [[65, 0, 0], [95, 0.09, 0], [150, 0.19, 3], [360, 0.28, 13], [640, 0.33, 72], [945, 0.35, 164], [2300, 0.37, 271], [Infinity, 0.39, 772]],
+      desde: [0, 65, 95, 150, 360, 640, 945, 2300],
     },
   };
 
@@ -97,9 +98,10 @@
     const aceptado = Math.min(subtotal, topeGlobal);
     const perdido = subtotal - aceptado;
 
-    const extra72 = R.uvtDependiente72 ? Math.min(deps * 6 * U, Math.max(0, rentaLiquida - aceptado)) : 0;
+    // Deducción adicional por dependiente, por fuera del tope global (inc. 2, num. 3, art. 336 ET)
+    const extraDep = Math.min(deps * (R.uvtDependienteAnual / 12) * U, Math.max(0, rentaLiquida - aceptado));
 
-    const base = Math.max(0, rentaLiquida - aceptado - extra72);
+    const base = Math.max(0, rentaLiquida - aceptado - extraDep);
     const baseUvt = base / U;
     const retencion = Math.round((impuestoTabla(reg, baseUvt) * U) / 1000) * 1000;
 
@@ -109,7 +111,7 @@
     return {
       n, auxilio, tasaSalud, pension: pension + fsp, fsp, salud, rentaLiquida,
       dedDependiente, dedPrepagada, dedVivienda, exAfc, exenta25, tope25,
-      subtotal, topeGlobal, aceptado, perdido, extra72, base, baseUvt,
+      subtotal, topeGlobal, aceptado, perdido, extraDep, base, baseUvt,
       retencion, totalDescuentos, neto,
     };
   }
@@ -198,7 +200,7 @@
       ['Tope global mensual (40% / UVT)', hoy.topeGlobal, ley.topeGlobal, 'is-sub'],
       ['Beneficios aceptados', hoy.aceptado, ley.aceptado, 'is-sub'],
       ['Beneficios perdidos por el tope', hoy.perdido, ley.perdido, 'is-sub'],
-      ['72 UVT por dependiente (6 UVT/mes)', hoy.extra72, ley.extra72, 'is-sub'],
+      ['UVT adicionales por dependiente (72 → 40 al año)', hoy.extraDep, ley.extraDep, 'is-sub'],
       ['Base de retención', hoy.base, ley.base, 'is-sub'],
       ['(−) Retención en la fuente', -hoy.retencion, -ley.retencion, ''],
       ['Te llega al mes', hoy.neto, ley.neto, 'is-total'],
@@ -338,7 +340,7 @@
     const left = 40, right = 10, top = 26, bottom = 46;
     const H = narrow ? 240 : 270;
     const plotW = W - left - right, plotH = H - top - bottom;
-    const max = 0.09;
+    const max = 0.075;
     const y = v => top + plotH - (v / max) * plotH;
     const n = SALUD_LEY.length;
     const slot = plotW / n;
@@ -347,7 +349,7 @@
     box.innerHTML = '';
     const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H }, box);
 
-    [0, 0.02, 0.04, 0.06, 0.08].forEach(v => {
+    [0, 0.02, 0.04, 0.06].forEach(v => {
       el('line', { x1: left, x2: W - right, y1: y(v), y2: y(v), stroke: css('--grid'), 'stroke-width': 1 }, svg);
       const t = el('text', { x: left - 8, y: y(v) + 4, 'text-anchor': 'end', fill: css('--text-muted'), 'font-size': 11 }, svg);
       t.textContent = (v * 100) + '%';

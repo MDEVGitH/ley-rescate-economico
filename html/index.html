@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Leyes Transparentes · Calculadora Ley de Rescate Económico</title>
-  <meta name="description" content="Calcula cuánto te llegaría al mes hoy y con el Proyecto de Ley de Rescate Económico (PL 477 de 2026).">
+  <meta name="description" content="Calcula cuánto te llegaría al mes hoy y con la Ley de Rescate Económico aprobada por el Congreso (PL 477 de 2026 Cámara – 328 de 2026 Senado).">
   <link rel="icon" type="image/svg+xml" href="../multimedia/favicon.svg">
   <link rel="icon" type="image/png" sizes="180x180" href="../multimedia/apple-touch-icon.png">
   <link rel="apple-touch-icon" href="../multimedia/apple-touch-icon.png">
@@ -35,11 +35,8 @@
       <nav class="navbar__menu" id="navMenu" aria-label="Principal">
         <a href="index.html" data-page="calculadora" aria-current="page">Calculadora</a>
         <a href="iva.html" data-page="iva">IVA</a>
-        <a href="../multimedia/ley.pdf" download="Proyecto-Ley-Rescate-Economico-PL477-2026.pdf" class="nav-btn nav-btn--pdf">
+        <a href="../multimedia/ley-aprobada.pdf" download="Ley-Rescate-Economico-texto-aprobado-2026.pdf" class="nav-btn nav-btn--pdf">
           <span aria-hidden="true">⬇</span> Descargar ley (PDF)
-        </a>
-        <a href="#donar" class="nav-btn nav-btn--donar" data-open="donar">
-          <span aria-hidden="true">♥</span> Donar
         </a>
       </nav>
     </div>
@@ -49,9 +46,9 @@
     <!-- ===== HERO ===== -->
     <section class="hero">
       <div class="container">
-        <p class="hero__tag">Proyecto de Ley 477 de 2026 Cámara</p>
+        <p class="hero__tag">Texto aprobado por el Congreso · 21 de diciembre de 2026</p>
         <h1>¿Cuánto te llegaría al mes con la <span class="accent">Ley de Rescate Económico</span>?</h1>
-        <p class="hero__lead">Ingresa tu salario y tus deducciones y compara lo que recibes hoy contra lo que recibirías si el proyecto se aprueba tal como fue radicado.</p>
+        <p class="hero__lead">Ingresa tu salario y tus deducciones y compara lo que recibes hoy contra lo que recibirías desde 2027 con el texto conciliado que aprobaron Cámara y Senado. La ley está pendiente de sanción presidencial.</p>
       </div>
     </section>
 
@@ -115,7 +112,7 @@
             <div class="input-money"><span>$</span><input type="text" id="auxilio" inputmode="numeric" autocomplete="off" value="249.095"></div>
             <small class="field__help">Se suma si ganas hasta 2 salarios mínimos.</small>
           </div>
-          <small class="field__help">Valores de 2026. La ley aplicaría desde 2027 con los valores que se fijen ese año.</small>
+          <small class="field__help">Valores de 2026, para comparar con la misma base. La ley aplica desde 2027: el salario mínimo acordado para 2027 es $1.927.746 y la DIAN propuso una UVT de $55.673 (aún no es definitiva).</small>
         </details>
 
         <button type="button" class="btn btn--ghost" id="resetBtn">Restablecer valores</button>
@@ -131,7 +128,7 @@
           <div class="smlmv-card__band">
             <p class="eyebrow">Aporte a salud</p>
             <p><span class="pill pill--now" id="saludHoy">4%</span> <span class="arrow" aria-hidden="true">→</span> <span class="pill pill--law" id="saludLey">6,5%</span></p>
-            <p class="muted" id="bandaTexto">Rango: más de 5 y hasta 10 SMLMV</p>
+            <p class="muted" id="bandaTexto">Rango: hasta 1 SMLMV</p>
           </div>
         </div>
 
@@ -171,7 +168,7 @@
               <li><span class="swatch swatch--law"></span>Tu rango</li>
               <li><span class="swatch swatch--line"></span>Hoy (4%)</li>
             </ul>
-            <p class="muted small">Tabla del artículo 21 del proyecto. Hoy todos los empleados aportan 4%.</p>
+            <p class="muted small">Tabla del artículo 25 de la ley aprobada. Hoy todos los empleados aportan 4%.</p>
           </header>
           <div class="chart" id="chartSalud" role="img" aria-label="Gráfico de tarifas de salud por rango de salarios mínimos"></div>
         </article>
@@ -213,8 +210,8 @@
       <div class="cards-grid">
         <article class="card info">
           <h3>Salud progresiva</h3>
-          <p>Hoy el empleado aporta 4% a salud. Con la ley el aporte sube según cuántos salarios mínimos ganes: de 4% hasta 8%.</p>
-          <p class="info__ref">Art. 21</p>
+          <p>Desde 2027 el aporte del empleado a salud depende de cuántos salarios mínimos ganes: 4% hasta 3 SMLMV, 4,5% de 3 a 4, 5,5% de 4 a 10, 6% de 10 a 20 y 6,5% de 20 a 25.</p>
+          <p class="info__ref">Art. 25</p>
         </article>
         <article class="card info">
           <h3>Menos renta exenta</h3>
@@ -224,17 +221,32 @@
         <article class="card info">
           <h3>Tope global más bajo</h3>
           <p>La suma de deducciones y rentas exentas baja de 1.340 UVT a 1.180 UVT al año (y sigue limitada al 40%).</p>
-          <p class="info__ref">Art. 49</p>
+          <p class="info__ref">Art. 51</p>
         </article>
         <article class="card info">
-          <h3>Adiós a las 72 UVT por dependiente</h3>
-          <p>Se elimina la deducción adicional de 72 UVT al año por cada dependiente (hasta 4), que hoy va por fuera del tope.</p>
-          <p class="info__ref">Art. 106</p>
+          <h3>Menos por dependiente</h3>
+          <p>La deducción adicional por cada dependiente (hasta 4), que va por fuera del tope, baja de 72 UVT a 40 UVT al año. El 10% por dependiente se mantiene.</p>
+          <p class="info__ref">Art. 52</p>
         </article>
         <article class="card info">
           <h3>Nueva tabla de retención</h3>
-          <p>Se empieza a retener desde 65 UVT al mes (hoy 95 UVT), con un nuevo tramo del 9%, y la tarifa máxima de 39% llega antes.</p>
-          <p class="info__ref">Arts. 48 y 50</p>
+          <p>Se empieza a retener desde 65 UVT al mes (hoy 95 UVT) con un nuevo tramo del 9%. Los tramos de 35%, 37% y 39% se mantienen, pero cada uno paga entre 2 y 3 UVT más al mes.</p>
+          <p class="info__ref">Art. 53</p>
+        </article>
+        <article class="card info">
+          <h3>Nueva tabla anual de renta</h3>
+          <p>En la declaración anual se paga impuesto desde 720 UVT de renta líquida gravable (hoy 1.090 UVT), con un nuevo tramo del 9%.</p>
+          <p class="info__ref">Art. 48</p>
+        </article>
+        <article class="card info">
+          <h3>Más personas declaran renta</h3>
+          <p>Deben declarar quienes tengan ingresos brutos de 1.040 UVT o más al año (hoy 1.400 UVT). El tope de patrimonio sigue en 4.500 UVT.</p>
+          <p class="info__ref">Art. 54</p>
+        </article>
+        <article class="card info">
+          <h3>Tu empresa paga menos salud</h3>
+          <p>Las empresas que declaran renta dejan de pagar salud, SENA e ICBF por quienes ganan hasta 3 SMLMV, y por encima solo pagan sobre el exceso. No cambia lo que te llega a ti.</p>
+          <p class="info__ref">Arts. 23 y 25</p>
         </article>
       </div>
     </section>
@@ -250,7 +262,7 @@
           <tbody></tbody>
         </table>
       </div>
-      <p class="note">Cálculo de la retención en la fuente mensual (procedimiento 1) sobre un salario ordinario. No incluye prima, cesantías ni la declaración anual de renta, cuyo resultado final puede variar. Pensión: 4% más el aporte al Fondo de Solidaridad Pensional cuando corresponde, igual en ambos escenarios. El proyecto aún está en trámite en el Congreso y su texto puede cambiar.</p>
+      <p class="note">Cálculo de la retención en la fuente mensual (procedimiento 1) sobre un salario ordinario. No incluye prima, cesantías ni la declaración anual de renta, cuyo resultado final puede variar. Pensión: 4% más el aporte al Fondo de Solidaridad Pensional cuando corresponde, igual en ambos escenarios. Se usa el texto conciliado aprobado por Cámara y Senado el 21 de diciembre de 2026, que aún debe recibir sanción presidencial.</p>
     </section>
   </main>
 
@@ -258,26 +270,10 @@
   <footer class="footer">
     <div class="container footer__inner">
       <p class="brand brand--small"><span class="brand__icon" aria-hidden="true">⚖</span> Leyes <strong>Transparentes</strong></p>
-      <p class="footer__text">Herramienta informativa basada en el Proyecto de Ley 477 de 2026 Cámara. No constituye asesoría tributaria.</p>
+      <p class="footer__text">Herramienta informativa basada en el texto aprobado de la Ley de Rescate Económico (PL 477 de 2026 Cámara – 328 de 2026 Senado). No constituye asesoría tributaria.</p>
       <p class="footer__copy">© <span id="year">2026</span> Leyes Transparentes</p>
     </div>
   </footer>
-
-  <!-- ===== MODAL DONACIONES ===== -->
-  <div class="modal" id="donarModal" hidden>
-    <div class="modal__dialog card" role="dialog" aria-modal="true" aria-labelledby="donarTitulo">
-      <button type="button" class="modal__close" id="donarClose" aria-label="Cerrar">×</button>
-      <h2 id="donarTitulo">Apoya a Leyes Transparentes</h2>
-      <p class="modal__text">Esta página es gratuita. Si te fue útil, puedes donar para ayudar a mantenerla al día.</p>
-      <img src="../multimedia/qr.png" alt="Código QR para donar con Bre-B a la llave @mss308" class="modal__qr" width="220" height="220">
-      <p class="eyebrow">Llave Bre-B</p>
-      <div class="llave">
-        <span id="llaveBreb">@mss308</span>
-        <button type="button" class="btn-copy" id="copiarLlave">Copiar llave</button>
-      </div>
-      <p class="modal__hint">Escanea el QR desde la app de tu banco o envía a la llave desde la opción Bre-B.</p>
-    </div>
-  </div>
 
   <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
 
